@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
-import { EchoesLogo } from './EchoesLogo';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { GlassIconReveal } from '@/components/ui/liquid-glass-logo-reveal';
 
 const LOADER_SEEN_KEY = 'eog_loader_seen_v1';
-const LOADER_DURATION_MS = 2350;
+const FADE_OUT_MS = 420;
+const SAFETY_MAX_MS = 3200;
 
 function shouldShowLoader(): boolean {
   if (typeof window === 'undefined') return false;
@@ -28,16 +29,28 @@ interface EchoLoaderProps {
 }
 
 /**
- * Full-screen intro overlay (2.3s total):
- * 1. Echoes logo starts faint and heavily blurred on #05030F
- * 2. Sharpens into crisp focus
- * 3. Three soft rings ripple outward like an echo
- * 4. Blurs away as the live page fades in underneath
- *
- * Runs once per visit (sessionStorage) and never waits on Firestore/network.
+ * Full-screen intro overlay powered by the 21st.dev WebGL2 Liquid Glass Logo Reveal:
+ * - Uses public/assets/echoes-logo.PNG with originalColors=true (white lettering, red "OF"
+ *   ribbon, coral-to-violet swoosh untouched) over deep navy #05030F / indigo #0B0630 glass.
+ * - Tuned to ~2.4s total, plays once per visit (sessionStorage), never waits on Firestore,
+ *   includes a hard 3.2s safety cap, and skips immediately under prefers-reduced-motion.
  */
 export function EchoLoader({ onComplete }: EchoLoaderProps) {
   const [visible, setVisible] = useState<boolean>(shouldShowLoader);
+  const [fadingOut, setFadingOut] = useState(false);
+  const closingRef = useRef(false);
+  const unmountTimerRef = useRef<number | null>(null);
+
+  const beginFadeOut = useCallback(() => {
+    if (closingRef.current) return;
+    closingRef.current = true;
+    setFadingOut(true);
+
+    unmountTimerRef.current = window.setTimeout(() => {
+      setVisible(false);
+      onComplete?.();
+    }, FADE_OUT_MS);
+  }, [onComplete]);
 
   useEffect(() => {
     if (!visible) {
@@ -51,42 +64,57 @@ export function EchoLoader({ onComplete }: EchoLoaderProps) {
       // Ignore private mode restrictions
     }
 
-    const timer = window.setTimeout(() => {
-      setVisible(false);
-      onComplete?.();
-    }, LOADER_DURATION_MS);
+    // Hard safety cap so slow phones or network hiccups can never keep the loader stuck
+    const safetyTimer = window.setTimeout(() => {
+      beginFadeOut();
+    }, SAFETY_MAX_MS);
 
-    return () => window.clearTimeout(timer);
-  }, [visible, onComplete]);
+    return () => {
+      window.clearTimeout(safetyTimer);
+      if (unmountTimerRef.current !== null) {
+        window.clearTimeout(unmountTimerRef.current);
+      }
+    };
+  }, [visible, onComplete, beginFadeOut]);
 
   if (!visible) return null;
 
   return (
     <div
       aria-hidden="true"
-      className="animate-eog-veil fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#05030F] px-6"
+      className={`fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#05030F] transition-[opacity,filter] duration-[420ms] ease-out ${
+        fadingOut ? 'pointer-events-none opacity-0 blur-[6px]' : 'opacity-100 blur-none'
+      }`}
     >
-      {/* Subtle ambient glow behind loader */}
-      <div
-        className="pointer-events-none absolute h-72 w-72 rounded-full opacity-55 blur-3xl"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(91, 46, 230, 0.38) 0%, rgba(201, 81, 79, 0.18) 45%, transparent 72%)',
+      <GlassIconReveal
+        logo="/assets/echoes-logo.PNG"
+        label="Echoes of Gratitude"
+        look="dark"
+        originalColors
+        background="#05030F"
+        plateColor="#0B0630"
+        iconPlate
+        keepPlate={false}
+        tileSize={300}
+        logoScale={0.88}
+        finalScale={1.06}
+        loop={false}
+        speed={1.38}
+        replayOnClick={false}
+        onFinish={beginFadeOut}
+        tuning={{
+          present: 1.85,
+          glide: 1.65,
+          response: 0.36,
+          startZoom: 1.75,
+          dispersion: 1.15,
+          colorBleed: 0.65,
+          ripple: 0.75,
+          halo: 1.1,
+          sheen: 1.1,
         }}
+        className="h-full w-full"
       />
-
-      {/* Echo ripples + logo container */}
-      <div className="relative flex w-full max-w-[300px] items-center justify-center">
-        {/* Three concentric echo rings */}
-        <span className="animate-eog-ripple-1 pointer-events-none absolute h-52 w-52 rounded-full border border-[#FFD29A]/45 opacity-0" />
-        <span className="animate-eog-ripple-2 pointer-events-none absolute h-52 w-52 rounded-full border border-[#C9514F]/45 opacity-0" />
-        <span className="animate-eog-ripple-3 pointer-events-none absolute h-52 w-52 rounded-full border border-[#5B2EE6]/50 opacity-0" />
-
-        {/* Logo blur -> focus -> blur out */}
-        <div className="animate-eog-logo relative z-10 w-full">
-          <EchoesLogo priority />
-        </div>
-      </div>
     </div>
   );
 }
