@@ -92,26 +92,34 @@ export function EchoLoader({ onComplete }: EchoLoaderProps) {
         look="dark"
         originalColors
         background="#05030F"
-        plateColor="#0B0630"
-        iconPlate
+        iconPlate={false}
         keepPlate={false}
-        tileSize={300}
-        logoScale={0.88}
-        finalScale={1.06}
+        tileSize={340}
+        logoScale={0.86}
+        finalScale={1.04}
         loop={false}
         speed={1.38}
         replayOnClick={false}
         onFinish={beginFadeOut}
         tuning={{
+          corner: 2,
+          cornerPull: 0,
+          cornerWidth: 0,
+          edgeSmear: 0,
+          stretch: 0,
+          doubleBevel: 0.25,
+          bevelWidth: 0.26,
+          opticalDepth: 0.85,
+          bulge: 1.15,
           present: 1.85,
           glide: 1.65,
           response: 0.36,
           startZoom: 1.75,
-          dispersion: 1.15,
-          colorBleed: 0.65,
-          ripple: 0.75,
-          halo: 1.1,
-          sheen: 1.1,
+          dispersion: 1.1,
+          colorBleed: 0.55,
+          ripple: 0.85,
+          halo: 0.45,
+          sheen: 1.0,
         }}
         className="h-full w-full"
       />
