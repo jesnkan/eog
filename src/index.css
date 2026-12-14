@@ -1,0 +1,367 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-void: #05030F;
+    --bg-indigo: #0B0630;
+    --bg-royal: #2A1670;
+    --accent-red: #D20A0A;
+    --accent-coral: #C9514F;
+    --accent-violet: #5B2EE6;
+    --accent-amber: #FF8C0A;
+    --accent-gold: #FFD29A;
+  }
+
+  html {
+    background-color: #05030F;
+    color: #ffffff;
+    font-family: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #05030F;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+  }
+
+  button,
+  a,
+  input,
+  textarea {
+    touch-action: manipulation;
+  }
+}
+
+.font-serif-display {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+}
+
+/* Soft sanctuary atmosphere inspired by flyer.jpeg */
+.eog-atmosphere {
+  background-color: #05030F;
+  background-image:
+    radial-gradient(65% 42% at 88% 8%, rgba(255, 140, 10, 0.24) 0%, rgba(255, 210, 154, 0.08) 38%, transparent 72%),
+    radial-gradient(75% 48% at 14% 16%, rgba(42, 22, 112, 0.58) 0%, rgba(11, 6, 48, 0.34) 48%, transparent 78%),
+    radial-gradient(60% 40% at 82% 54%, rgba(91, 46, 230, 0.20) 0%, transparent 72%),
+    radial-gradient(55% 35% at 20% 82%, rgba(201, 81, 79, 0.14) 0%, transparent 70%),
+    linear-gradient(180deg, #05030F 0%, #0B0630 42%, #080520 75%, #05030F 100%);
+}
+
+/* Flyer-style amber dotted hairline rule */
+.eog-amber-rule {
+  height: 1px;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(255, 210, 154, 0.55) 0px,
+    rgba(255, 210, 154, 0.55) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+}
+
+/* Echoes Loader keyframes (total 2.3s) */
+@keyframes eog-logo-sequence {
+  0% {
+    opacity: 0.08;
+    filter: blur(20px);
+    transform: scale(0.95);
+  }
+  42% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale(1);
+  }
+  78% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    filter: blur(14px);
+    transform: scale(1.03);
+  }
+}
+
+@keyframes eog-ripple {
+  0% {
+    opacity: 0;
+    transform: scale(0.68);
+  }
+  20% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.95);
+  }
+}
+
+@keyframes eog-veil-fade {
+  0%,
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes eog-now-pulse {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.45);
+  }
+}
+
+.animate-eog-logo {
+  animation: eog-logo-sequence 2.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
+.animate-eog-veil {
+  animation: eog-veil-fade 2.35s ease-out forwards;
+  will-change: opacity;
+}
+
+.animate-eog-ripple-1 {
+  animation: eog-ripple 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.72s forwards;
+  will-change: transform, opacity;
+}
+
+.animate-eog-ripple-2 {
+  animation: eog-ripple 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.94s forwards;
+  will-change: transform, opacity;
+}
+
+.animate-eog-ripple-3 {
+  animation: eog-ripple 1.25s cubic-bezier(0.16, 1, 0.3, 1) 1.16s forwards;
+  will-change: transform, opacity;
+}
+
+.animate-eog-now-pulse {
+  animation: eog-now-pulse 2.2s ease-in-out infinite;
+}
+
+/* "View Programme" CTA animations (GPU transform + opacity) */
+@keyframes eog-cta-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Two soft echo rings every 3 seconds */
+@keyframes eog-cta-echo {
+  0% {
+    opacity: 0;
+    transform: scale(1, 1);
+  }
+  10% {
+    opacity: 0.55;
+  }
+  44% {
+    opacity: 0;
+    transform: scale(1.18, 1.48);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18, 1.48);
+  }
+}
+
+/* Gentle shimmer sweeping across the pill between ripples (52%..84% of 3s cycle) */
+@keyframes eog-cta-shimmer {
+  0%,
+  50% {
+    opacity: 0;
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  58% {
+    opacity: 0.65;
+  }
+  78% {
+    opacity: 0.5;
+  }
+  84%,
+  100% {
+    opacity: 0;
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+/* Slow bob on ChevronDown */
+@keyframes eog-arrow-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+/* Single bright ripple on tap */
+@keyframes eog-cta-tap-ripple {
+  0% {
+    opacity: 0.92;
+    transform: scale(1, 1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.28, 1.72);
+  }
+}
+
+/* Programme one-time entrance choreography */
+@keyframes eog-heading-sharpen {
+  0% {
+    opacity: 0.2;
+    filter: blur(8px);
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+@keyframes eog-spine-draw {
+  0% {
+    transform: scaleY(0);
+    opacity: 0.35;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes eog-item-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes eog-now-arrival-glow {
+  0% {
+    box-shadow: 0 0 24px rgba(201, 81, 79, 0.25), 0 0 14px rgba(91, 46, 230, 0.35);
+    transform: scale(1);
+  }
+  42% {
+    box-shadow: 0 0 46px rgba(255, 140, 10, 0.58), 0 0 28px rgba(255, 210, 154, 0.45);
+    transform: scale(1.015);
+  }
+  100% {
+    box-shadow: 0 0 32px rgba(201, 81, 79, 0.28), 0 0 18px rgba(91, 46, 230, 0.38);
+    transform: scale(1);
+  }
+}
+
+.animate-eog-cta-enter {
+  animation: eog-cta-enter 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-eog-cta-echo-1 {
+  animation: eog-cta-echo 3s cubic-bezier(0.16, 1, 0.3, 1) 0.45s infinite;
+  will-change: transform, opacity;
+}
+
+.animate-eog-cta-echo-2 {
+  animation: eog-cta-echo 3s cubic-bezier(0.16, 1, 0.3, 1) 0.8s infinite;
+  will-change: transform, opacity;
+}
+
+.animate-eog-cta-shimmer {
+  animation: eog-cta-shimmer 3s ease-in-out 0.45s infinite;
+  will-change: transform, opacity;
+}
+
+.animate-eog-arrow-bob {
+  animation: eog-arrow-bob 2.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-eog-cta-tap-ripple {
+  animation: eog-cta-tap-ripple 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-eog-heading-sharpen {
+  animation: eog-heading-sharpen 440ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
+.animate-eog-spine-draw {
+  transform-origin: top center;
+  animation: eog-spine-draw 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-eog-item-rise {
+  opacity: 0;
+  animation: eog-item-rise 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-eog-now-arrival {
+  animation: eog-now-arrival-glow 680ms ease-out 1;
+}
+
+/* Scroll margin so bottom nav & sticky elements never cover section headings */
+.scroll-section {
+  scroll-margin-top: 1.5rem;
+}
+
+/* Respect user reduced-motion preferences everywhere */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-eog-logo,
+  .animate-eog-veil,
+  .animate-eog-ripple-1,
+  .animate-eog-ripple-2,
+  .animate-eog-ripple-3,
+  .animate-eog-now-pulse,
+  .animate-eog-cta-enter,
+  .animate-eog-cta-echo-1,
+  .animate-eog-cta-echo-2,
+  .animate-eog-cta-shimmer,
+  .animate-eog-arrow-bob,
+  .animate-eog-cta-tap-ripple,
+  .animate-eog-heading-sharpen,
+  .animate-eog-spine-draw,
+  .animate-eog-item-rise,
+  .animate-eog-now-arrival {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  .eog-echo-decorative {
+    display: none !important;
+  }
+}

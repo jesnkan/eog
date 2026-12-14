@@ -1,0 +1,106 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions for approved admin access
+    // "operator" is the main admin with full control over the live programme
+    // and prayer requests.
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isApprovedAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role in ['operator', 'admin'];
+    }
+
+    // ---------------------------------------------------------
+    // 1. PUBLIC DOCUMENTS (public/programme and public/state)
+    //    Public guests may ONLY read these two documents.
+    //    Contains NO admin times and NO hidden items.
+    // ---------------------------------------------------------
+    match /public/{docId} {
+      allow read: if docId == 'programme' || docId == 'state';
+      allow write: if isApprovedAdmin() && (docId == 'programme' || docId == 'state');
+    }
+
+    // ---------------------------------------------------------
+    // 2. ADMIN-ONLY DOCUMENTS (admin/programme and admin/state)
+    //    Holds full 13-item schedule including times & hidden items.
+    //    Never readable by public guests.
+    // ---------------------------------------------------------
+    match /admin/{docId} {
+      allow read, write: if isApprovedAdmin() && (docId == 'programme' || docId == 'state');
+    }
+
+    // ---------------------------------------------------------
+    // 3. ADMIN ROLES DIRECTORY (admins/{uid})
+    //    Managed directly in Firebase Console.
+    //    Each signed-in user may only read their own role document.
+    // ---------------------------------------------------------
+    match /admins/{uid} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // ---------------------------------------------------------
+    // 4. PRAYER REQUESTS (prayerRequests/{requestId})
+    //    - Public guests (via lazy anonymous auth on submit): CREATE ONLY,
+    //      strictly validated and rate-limited to 1 submission per 60s.
+    //    - Approved operator/admin: may read, update isPrayed, and delete.
+    // ---------------------------------------------------------
+    match /prayerRequests/{requestId} {
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'request', 'isPrayed', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.request is string
+        && request.resource.data.request.size() >= 1
+        && request.resource.data.request.size() <= 500
+        && request.resource.data.request.matches('.*\\S.*')
+        && request.resource.data.isPrayed == false
+        && request.resource.data.createdAt == request.time
+        && (
+          !exists(/databases/$(database)/documents/prayerRateLimits/$(request.auth.uid))
+          || request.time >= get(/databases/$(database)/documents/prayerRateLimits/$(request.auth.uid)).data.lastSubmittedAt + duration.value(60, 's')
+        )
+        && getAfter(/databases/$(database)/documents/prayerRateLimits/$(request.auth.uid)).data.lastSubmittedAt == request.time;
+
+      allow read, delete: if isApprovedAdmin();
+
+      allow update: if isApprovedAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isPrayed'])
+        && request.resource.data.isPrayed is bool;
+    }
+
+    // ---------------------------------------------------------
+    // 5. PRAYER RATE LIMITS (prayerRateLimits/{uid})
+    //    Written atomically alongside each prayer request.
+    //    Enforces a 60-second cooldown per anonymous/signed-in UID
+    //    on the free Spark plan without Cloud Functions.
+    // ---------------------------------------------------------
+    match /prayerRateLimits/{uid} {
+      allow read, delete: if false;
+
+      allow create: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['lastSubmittedAt'])
+        && request.resource.data.lastSubmittedAt == request.time;
+
+      allow update: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['lastSubmittedAt'])
+        && request.resource.data.lastSubmittedAt == request.time
+        && request.time >= resource.data.lastSubmittedAt + duration.value(60, 's');
+    }
+
+    // ---------------------------------------------------------
+    // 6. DEFAULT DENY EVERYTHING ELSE
+    // ---------------------------------------------------------
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
