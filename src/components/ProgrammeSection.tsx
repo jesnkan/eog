@@ -115,7 +115,15 @@ export function ProgrammeSection({
                 {chapter.title}
               </h3>
 
-              <ol className="mt-4 divide-y divide-white/[0.09] border-t border-b border-white/[0.09]">
+              <ol className="relative mt-4 divide-y divide-white/[0.09] border-t border-b border-white/[0.09]">
+                {/* Vertical timeline spine connecting the circled numbers */}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute top-4 bottom-4 left-[15px] w-px bg-gradient-to-b from-white/15 via-[#5B2EE6]/55 to-white/15 ${
+                    isAnimatingEntrance ? 'animate-eog-spine-draw' : ''
+                  }`}
+                />
+
                 {chapter.entries.map(({ item, index }) => {
                   const isCurrent = currentIndex === index;
                   const isCompleted = currentIndex > index;
@@ -153,15 +161,15 @@ export function ProgrammeSection({
                         />
                       )}
 
-                      {/* Circled event number on the left */}
+                      {/* Circled event number on the left (opaque fill so the spine passes cleanly behind) */}
                       <span
                         aria-hidden="true"
-                        className={`absolute top-1/2 left-0 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border text-[12px] font-semibold tabular-nums transition-colors ${
+                        className={`absolute top-1/2 left-0 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border text-[12px] font-semibold tabular-nums transition-colors ${
                           isCurrent
                             ? 'border-[#FFD29A] bg-[#D20A0A] text-white shadow-[0_0_18px_rgba(255,140,10,0.75)]'
                             : isCompleted
-                              ? 'border-white/18 bg-[#120B3A]/80 text-white/55'
-                              : 'border-white/22 bg-[#0B0630]/60 text-[#E5C68E]'
+                              ? 'border-white/18 bg-[#120B3A] text-white/55'
+                              : 'border-white/25 bg-[#0B0630] text-[#E6E1F8]'
                         }`}
                       >
                         {isCurrent && (
