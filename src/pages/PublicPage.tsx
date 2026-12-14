@@ -175,7 +175,7 @@ export function PublicPage() {
   }, [clearEntranceTimers]);
 
   useEffect(() => {
-    const sectionIds: PublicSectionId[] = ['programme', 'prayer', 'give'];
+    const sectionIds: PublicSectionId[] = ['programme', 'give', 'prayer'];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -220,11 +220,11 @@ export function PublicPage() {
           entrancePhase={programmeEntrance}
         />
 
-        {/* 4. Prayer request */}
-        <PrayerSection />
-
-        {/* 5. Give */}
+        {/* 4. Give */}
         <GiveSection />
+
+        {/* 5. Prayer request */}
+        <PrayerSection />
       </main>
 
       <footer className="px-5 pb-4 text-center text-[11.5px] leading-relaxed text-[#ACA4CC]">

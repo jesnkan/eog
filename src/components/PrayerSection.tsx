@@ -69,7 +69,7 @@ export function PrayerSection() {
     <section
       id="prayer"
       aria-labelledby="prayer-heading"
-      className="scroll-section px-5 py-8 sm:px-6 sm:py-10"
+      className="scroll-section px-5 pt-8 pb-12 sm:px-6 sm:pt-10 sm:pb-14"
     >
       <div className="mx-auto max-w-md">
         <div className="rounded-2xl border border-white/12 bg-[#0B0630]/65 px-5 py-6 backdrop-blur-sm sm:px-6 sm:py-7">

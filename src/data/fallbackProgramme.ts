@@ -21,5 +21,5 @@ export const FALLBACK_PUBLIC_PROGRAMME: PublicProgrammeItem[] = [
   { id: 13, publicNumber: 12, title: 'Closing Prayer', minister: 'Madam Fransica Ahwireng' },
 ];
 
-/** Default sample active item when running in preview/sample mode (no Firebase config yet). */
-export const SAMPLE_DEFAULT_PUBLIC_ITEM_ID = 3;
+/** Default active item before the operator starts the programme (none highlighted). */
+export const SAMPLE_DEFAULT_PUBLIC_ITEM_ID: number | null = null;

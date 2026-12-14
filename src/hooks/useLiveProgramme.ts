@@ -8,8 +8,8 @@ import {
 import type { PublicEventState, PublicProgrammeItem } from '../types/event';
 
 const PROGRAMME_CACHE_KEY = 'eog_public_programme_v1';
-const STATE_CACHE_KEY = 'eog_public_state_v1';
-const DEMO_STATE_KEY = 'eog_demo_public_state_v1';
+const STATE_CACHE_KEY = 'eog_public_state_v2';
+const DEMO_STATE_KEY = 'eog_demo_public_state_v2';
 const FALLBACK_POLL_MS = 15_000;
 
 function readCachedProgramme(): PublicProgrammeItem[] {

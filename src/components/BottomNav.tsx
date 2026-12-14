@@ -13,8 +13,8 @@ const NAV_ITEMS: Array<{
   Icon: typeof ListMusic;
 }> = [
   { id: 'programme', label: 'Programme', Icon: ListMusic },
-  { id: 'prayer', label: 'Prayer', Icon: HeartHandshake },
   { id: 'give', label: 'Give', Icon: Gift },
+  { id: 'prayer', label: 'Prayer', Icon: HeartHandshake },
 ];
 
 export function BottomNav({ activeSection, onSelect }: BottomNavProps) {

@@ -24,8 +24,8 @@ import type {
   PrayerRequestItem,
 } from '../types/event';
 
-const DEMO_ADMIN_STATE_KEY = 'eog_demo_admin_state_v1';
-const DEMO_PUBLIC_STATE_KEY = 'eog_demo_public_state_v1';
+const DEMO_ADMIN_STATE_KEY = 'eog_demo_admin_state_v2';
+const DEMO_PUBLIC_STATE_KEY = 'eog_demo_public_state_v2';
 const DEMO_PRAYERS_KEY = 'eog_demo_prayers_v1';
 const DEMO_SESSION_KEY = 'eog_demo_admin_session_v1';
 
@@ -104,7 +104,7 @@ export function readDemoAdminCurrentItemId(): number | null {
   } catch {
     // Ignore storage errors
   }
-  return 3; // Matches SAMPLE_DEFAULT_PUBLIC_ITEM_ID
+  return null;
 }
 
 export function readDemoPrayers(): PrayerRequestItem[] {
