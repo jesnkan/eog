@@ -15,7 +15,7 @@
   html {
     background-color: #05030F;
     color: #ffffff;
-    font-family: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: 'Figtree', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }
@@ -37,7 +37,7 @@
 }
 
 .font-serif-display {
-  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-family: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
 }
 
 /* Soft sanctuary atmosphere inspired by flyer.jpeg */
