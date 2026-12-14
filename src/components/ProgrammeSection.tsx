@@ -149,10 +149,10 @@ export function ProgrammeSection({
                   )}
 
                   <h3
-                    className={`font-serif-display leading-snug transition-colors ${
+                    className={`leading-snug transition-colors ${
                       isCurrent
-                        ? 'text-[1.45rem] font-semibold text-white sm:text-[1.55rem]'
-                        : 'text-[1.22rem] font-medium text-[#F7F4FC] sm:text-[1.3rem]'
+                        ? 'text-[17px] font-bold text-white sm:text-[18px]'
+                        : 'text-[15px] font-semibold text-[#F7F4FC] sm:text-[15.5px]'
                     }`}
                   >
                     {item.title}

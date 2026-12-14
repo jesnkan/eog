@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { CheckCircle2, HeartHandshake, Lock, Send } from 'lucide-react';
+import { CheckCircle2, HeartHandshake, Send } from 'lucide-react';
 import {
   getRemainingCooldownSeconds,
   submitPrayerRequest,
@@ -88,12 +88,6 @@ export function PrayerSection() {
             Let us stand with you in prayer tonight.
           </p>
         </div>
-
-        {/* Privacy assurance */}
-        <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[12px] leading-snug text-[#E5C68E]/90">
-          <Lock aria-hidden="true" strokeWidth={1.75} className="h-3.5 w-3.5 shrink-0" />
-          <span>Seen only by the organisers and prayer team.</span>
-        </p>
 
         {submitted ? (
           <div
