@@ -161,39 +161,40 @@ export function ProgrammeSection({
                         />
                       )}
 
-                      <div
-                        className={`relative flex items-baseline justify-between gap-4 ${
-                          isCurrent ? 'pl-4' : ''
-                        }`}
-                      >
-                        <div className="min-w-0">
-                          <h4
-                            className={`font-serif-display leading-snug transition-colors ${
-                              isCurrent
-                                ? 'text-[1.45rem] font-semibold text-white sm:text-[1.55rem]'
-                                : 'text-[1.22rem] font-medium text-[#F7F4FC] sm:text-[1.3rem]'
-                            }`}
-                          >
-                            {item.title}
-                          </h4>
-
-                          {item.minister && (
-                            <p
-                              className={`mt-1 text-[13.5px] leading-snug ${
-                                isCurrent
-                                  ? 'font-medium text-[#FFD29A]'
-                                  : 'font-normal text-[#E5C68E]/85'
-                              }`}
-                            >
-                              {item.minister}
-                            </p>
-                          )}
-                        </div>
-
+                      <div className="relative px-3 text-center">
                         {isCurrent && (
-                          <span className="shrink-0 text-[11px] font-semibold tracking-[0.18em] uppercase text-[#FFD29A]">
+                          <span className="mb-1.5 inline-block text-[10.5px] font-semibold tracking-[0.2em] uppercase text-[#FFD29A]">
                             Now
                           </span>
+                        )}
+
+                        <h4
+                          className={`font-serif-display leading-snug transition-colors ${
+                            isCurrent
+                              ? 'text-[1.45rem] font-semibold text-white sm:text-[1.55rem]'
+                              : 'text-[1.22rem] font-medium text-[#F7F4FC] sm:text-[1.3rem]'
+                          }`}
+                        >
+                          <span
+                            className={`mr-1.5 font-sans text-[0.78em] font-medium tabular-nums ${
+                              isCurrent ? 'text-[#FFD29A]' : 'text-[#E5C68E]/80'
+                            }`}
+                          >
+                            {item.publicNumber}.
+                          </span>
+                          <span>{item.title}</span>
+                        </h4>
+
+                        {item.minister && (
+                          <p
+                            className={`mt-1 text-[13.5px] leading-snug ${
+                              isCurrent
+                                ? 'font-medium text-[#FFD29A]'
+                                : 'font-normal text-[#E5C68E]/85'
+                            }`}
+                          >
+                            {item.minister}
+                          </p>
                         )}
                       </div>
                     </li>
