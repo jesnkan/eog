@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef } from 'react';
+import { useCallback, useRef } from 'react';
 import { ArrowDown, Check } from 'lucide-react';
 import type { PublicProgrammeItem } from '../types/event';
 
@@ -9,14 +9,6 @@ interface ProgrammeSectionProps {
   currentPublicItemId: number | null;
   entrancePhase: ProgrammeEntrancePhase;
 }
-
-const CHAPTERS: Array<{ title: string; itemIds: number[] }> = [
-  { title: 'Gathering', itemIds: [1, 2] },
-  { title: 'Praise & Worship', itemIds: [3, 4, 5] },
-  { title: 'The Word', itemIds: [7] },
-  { title: 'Ministrations', itemIds: [8, 9, 10, 11] },
-  { title: 'Thanksgiving', itemIds: [12, 13] },
-];
 
 export function ProgrammeSection({
   items,
@@ -32,32 +24,6 @@ export function ProgrammeSection({
 
   const currentItem = currentIndex >= 0 ? items[currentIndex] : null;
   const isAnimatingEntrance = entrancePhase === 'playing';
-
-  const groupedChapters = useMemo(() => {
-    const byId = new Map(items.map((item, index) => [item.id, { item, index }]));
-    const assigned = new Set<number>();
-
-    const groups = CHAPTERS.map((chapter) => {
-      const entries = chapter.itemIds
-        .map((id) => {
-          const found = byId.get(id);
-          if (found) assigned.add(id);
-          return found;
-        })
-        .filter((entry): entry is { item: PublicProgrammeItem; index: number } => Boolean(entry));
-      return { title: chapter.title, entries };
-    }).filter((group) => group.entries.length > 0);
-
-    const remaining = items
-      .map((item, index) => ({ item, index }))
-      .filter(({ item }) => !assigned.has(item.id));
-
-    if (remaining.length > 0) {
-      groups.push({ title: 'Service', entries: remaining });
-    }
-
-    return groups;
-  }, [items]);
 
   const handleJumpToNow = useCallback(() => {
     if (!currentItem) return;
@@ -107,117 +73,107 @@ export function ProgrammeSection({
             : 'Programme has not started yet.'}
         </p>
 
-        {/* Chapters of open printed rows */}
-        <div className="mt-9 space-y-10">
-          {groupedChapters.map((chapter) => (
-            <div key={chapter.title}>
-              <h3 className="text-center text-[11px] font-semibold tracking-[0.22em] uppercase text-[#C9C1E3]/85">
-                {chapter.title}
-              </h3>
+        {/* Single continuous Order of Service timeline */}
+        <ol className="relative mt-6 divide-y divide-white/[0.09] border-t border-b border-white/[0.09]">
+          {/* Continuous vertical timeline spine connecting #1 through #12 */}
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute top-4 bottom-4 left-[15px] w-px bg-gradient-to-b from-white/15 via-[#5B2EE6]/55 to-white/15 ${
+              isAnimatingEntrance ? 'animate-eog-spine-draw' : ''
+            }`}
+          />
 
-              <ol className="relative mt-4 divide-y divide-white/[0.09] border-t border-b border-white/[0.09]">
-                {/* Vertical timeline spine connecting the circled numbers */}
+          {items.map((item, idx) => {
+            const isCurrent = currentIndex === idx;
+            const isCompleted = currentIndex > idx;
+            const itemDelayMs = idx * 60;
+            const nowArrivalDelayMs = Math.min(idx, 6) * 60 + 260;
+
+            return (
+              <li
+                key={item.id}
+                ref={(el) => {
+                  itemRefs.current[item.id] = el;
+                }}
+                aria-current={isCurrent ? 'step' : undefined}
+                style={
+                  isAnimatingEntrance
+                    ? { animationDelay: `${itemDelayMs}ms` }
+                    : undefined
+                }
+                className={`relative py-4 transition-opacity ${
+                  isAnimatingEntrance ? 'animate-eog-item-rise' : ''
+                } ${isCompleted ? 'opacity-45' : 'opacity-100'}`}
+              >
+                {/* Soft warm glow behind the active "Now" item */}
+                {isCurrent && (
+                  <span
+                    aria-hidden="true"
+                    style={
+                      isAnimatingEntrance
+                        ? { animationDelay: `${nowArrivalDelayMs}ms` }
+                        : undefined
+                    }
+                    className={`pointer-events-none absolute -inset-x-3 inset-y-0.5 rounded-2xl bg-[radial-gradient(ellipse_at_28%_50%,rgba(255,140,10,0.18)_0%,rgba(201,81,79,0.10)_45%,transparent_80%)] ${
+                      isAnimatingEntrance ? 'animate-eog-now-arrival' : ''
+                    }`}
+                  />
+                )}
+
+                {/* Circled event number on the left */}
                 <span
                   aria-hidden="true"
-                  className={`pointer-events-none absolute top-4 bottom-4 left-[15px] w-px bg-gradient-to-b from-white/15 via-[#5B2EE6]/55 to-white/15 ${
-                    isAnimatingEntrance ? 'animate-eog-spine-draw' : ''
+                  className={`absolute top-1/2 left-0 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border text-[12px] font-semibold tabular-nums transition-colors ${
+                    isCurrent
+                      ? 'border-[#FFD29A] bg-[#D20A0A] text-white shadow-[0_0_18px_rgba(255,140,10,0.75)]'
+                      : isCompleted
+                        ? 'border-white/18 bg-[#120B3A] text-white/55'
+                        : 'border-white/25 bg-[#0B0630] text-[#E6E1F8]'
                   }`}
-                />
+                >
+                  {isCurrent && (
+                    <span className="animate-eog-now-pulse absolute -inset-1.5 rounded-full border border-[#FFD29A]/65" />
+                  )}
+                  {isCompleted ? (
+                    <Check strokeWidth={2} className="h-3.5 w-3.5 text-white/65" />
+                  ) : (
+                    <span>{item.publicNumber}</span>
+                  )}
+                </span>
 
-                {chapter.entries.map(({ item, index }) => {
-                  const isCurrent = currentIndex === index;
-                  const isCompleted = currentIndex > index;
-                  const itemDelayMs = index * 60;
-                  const nowArrivalDelayMs = Math.min(index, 6) * 60 + 260;
+                <div className="relative px-10 text-center">
+                  {isCurrent && (
+                    <span className="mb-1 inline-block text-[10.5px] font-semibold tracking-[0.2em] uppercase text-[#FFD29A]">
+                      Now
+                    </span>
+                  )}
 
-                  return (
-                    <li
-                      key={item.id}
-                      ref={(el) => {
-                        itemRefs.current[item.id] = el;
-                      }}
-                      aria-current={isCurrent ? 'step' : undefined}
-                      style={
-                        isAnimatingEntrance
-                          ? { animationDelay: `${itemDelayMs}ms` }
-                          : undefined
-                      }
-                      className={`relative py-4 transition-opacity ${
-                        isAnimatingEntrance ? 'animate-eog-item-rise' : ''
-                      } ${isCompleted ? 'opacity-45' : 'opacity-100'}`}
+                  <h3
+                    className={`font-serif-display leading-snug transition-colors ${
+                      isCurrent
+                        ? 'text-[1.45rem] font-semibold text-white sm:text-[1.55rem]'
+                        : 'text-[1.22rem] font-medium text-[#F7F4FC] sm:text-[1.3rem]'
+                    }`}
+                  >
+                    {item.title}
+                  </h3>
+
+                  {item.minister && (
+                    <p
+                      className={`mt-1 text-[13.5px] leading-snug ${
+                        isCurrent
+                          ? 'font-medium text-[#FFD29A]'
+                          : 'font-normal text-[#E5C68E]/85'
+                      }`}
                     >
-                      {/* Soft warm glow behind the active "Now" item */}
-                      {isCurrent && (
-                        <span
-                          aria-hidden="true"
-                          style={
-                            isAnimatingEntrance
-                              ? { animationDelay: `${nowArrivalDelayMs}ms` }
-                              : undefined
-                          }
-                          className={`pointer-events-none absolute -inset-x-3 inset-y-0.5 rounded-2xl bg-[radial-gradient(ellipse_at_28%_50%,rgba(255,140,10,0.18)_0%,rgba(201,81,79,0.10)_45%,transparent_80%)] ${
-                            isAnimatingEntrance ? 'animate-eog-now-arrival' : ''
-                          }`}
-                        />
-                      )}
-
-                      {/* Circled event number on the left (opaque fill so the spine passes cleanly behind) */}
-                      <span
-                        aria-hidden="true"
-                        className={`absolute top-1/2 left-0 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border text-[12px] font-semibold tabular-nums transition-colors ${
-                          isCurrent
-                            ? 'border-[#FFD29A] bg-[#D20A0A] text-white shadow-[0_0_18px_rgba(255,140,10,0.75)]'
-                            : isCompleted
-                              ? 'border-white/18 bg-[#120B3A] text-white/55'
-                              : 'border-white/25 bg-[#0B0630] text-[#E6E1F8]'
-                        }`}
-                      >
-                        {isCurrent && (
-                          <span className="animate-eog-now-pulse absolute -inset-1.5 rounded-full border border-[#FFD29A]/65" />
-                        )}
-                        {isCompleted ? (
-                          <Check strokeWidth={2} className="h-3.5 w-3.5 text-white/65" />
-                        ) : (
-                          <span>{item.publicNumber}</span>
-                        )}
-                      </span>
-
-                      <div className="relative px-10 text-center">
-                        {isCurrent && (
-                          <span className="mb-1 inline-block text-[10.5px] font-semibold tracking-[0.2em] uppercase text-[#FFD29A]">
-                            Now
-                          </span>
-                        )}
-
-                        <h4
-                          className={`font-serif-display leading-snug transition-colors ${
-                            isCurrent
-                              ? 'text-[1.45rem] font-semibold text-white sm:text-[1.55rem]'
-                              : 'text-[1.22rem] font-medium text-[#F7F4FC] sm:text-[1.3rem]'
-                          }`}
-                        >
-                          {item.title}
-                        </h4>
-
-                        {item.minister && (
-                          <p
-                            className={`mt-1 text-[13.5px] leading-snug ${
-                              isCurrent
-                                ? 'font-medium text-[#FFD29A]'
-                                : 'font-normal text-[#E5C68E]/85'
-                            }`}
-                          >
-                            {item.minister}
-                          </p>
-                        )}
-                      </div>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          ))}
-        </div>
+                      {item.minister}
+                    </p>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );
