@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef } from 'react';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, Check } from 'lucide-react';
 import type { PublicProgrammeItem } from '../types/event';
 
 export type ProgrammeEntrancePhase = 'idle' | 'playing' | 'done';
@@ -153,17 +153,30 @@ export function ProgrammeSection({
                         />
                       )}
 
-                      {/* Short gradient line at the left of the "Now" item */}
-                      {isCurrent && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute top-3.5 bottom-3.5 left-0 w-[3px] rounded-full bg-gradient-to-b from-[#FFD29A] via-[#FF8C0A] to-[#C9514F]"
-                        />
-                      )}
-
-                      <div className="relative px-3 text-center">
+                      {/* Circled event number on the left */}
+                      <span
+                        aria-hidden="true"
+                        className={`absolute top-1/2 left-0 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border text-[12px] font-semibold tabular-nums transition-colors ${
+                          isCurrent
+                            ? 'border-[#FFD29A] bg-[#D20A0A] text-white shadow-[0_0_18px_rgba(255,140,10,0.75)]'
+                            : isCompleted
+                              ? 'border-white/18 bg-[#120B3A]/80 text-white/55'
+                              : 'border-white/22 bg-[#0B0630]/60 text-[#E5C68E]'
+                        }`}
+                      >
                         {isCurrent && (
-                          <span className="mb-1.5 inline-block text-[10.5px] font-semibold tracking-[0.2em] uppercase text-[#FFD29A]">
+                          <span className="animate-eog-now-pulse absolute -inset-1.5 rounded-full border border-[#FFD29A]/65" />
+                        )}
+                        {isCompleted ? (
+                          <Check strokeWidth={2} className="h-3.5 w-3.5 text-white/65" />
+                        ) : (
+                          <span>{item.publicNumber}</span>
+                        )}
+                      </span>
+
+                      <div className="relative px-10 text-center">
+                        {isCurrent && (
+                          <span className="mb-1 inline-block text-[10.5px] font-semibold tracking-[0.2em] uppercase text-[#FFD29A]">
                             Now
                           </span>
                         )}
@@ -175,14 +188,7 @@ export function ProgrammeSection({
                               : 'text-[1.22rem] font-medium text-[#F7F4FC] sm:text-[1.3rem]'
                           }`}
                         >
-                          <span
-                            className={`mr-1.5 font-sans text-[0.78em] font-medium tabular-nums ${
-                              isCurrent ? 'text-[#FFD29A]' : 'text-[#E5C68E]/80'
-                            }`}
-                          >
-                            {item.publicNumber}.
-                          </span>
-                          <span>{item.title}</span>
+                          {item.title}
                         </h4>
 
                         {item.minister && (
