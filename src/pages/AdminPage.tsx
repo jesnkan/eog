@@ -12,7 +12,6 @@ import {
   LogOut,
   Radio,
   RotateCcw,
-  ShieldCheck,
   Trash2,
 } from 'lucide-react';
 import { ConfirmDialog } from '../components/admin/ConfirmDialog';
@@ -386,7 +385,7 @@ export default function AdminPage() {
               className="mx-auto h-14 w-14 object-contain"
             />
             <h1 className="font-serif-display mt-4 text-[2rem] font-semibold leading-tight text-white">
-              Echoes Admin
+              EOG Admin
             </h1>
             <p className="mt-1 text-[13px] text-[#CFC8E8]">
               Main operator sign-in only
@@ -492,20 +491,14 @@ export default function AdminPage() {
       <header className="sticky top-0 z-30 border-b border-white/12 bg-[#07041A]/92 px-4 py-3 backdrop-blur-md">
         <div className="mx-auto flex max-w-lg items-center justify-between gap-2">
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <h1 className="font-serif-display truncate text-[1.45rem] font-semibold leading-none text-white">
-                Echoes Admin
-              </h1>
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#FFD29A]/35 bg-[#2A1670]/75 px-2.5 py-0.5 text-[11px] font-semibold text-[#FFE8C6]">
-                <ShieldCheck aria-hidden="true" strokeWidth={1.75} className="h-3 w-3" />
-                <span>Operator</span>
-              </span>
-            </div>
-            {!isFirebaseConfigured && (
-              <p className="mt-1 text-[11px] text-[#FFD29A]">
-                Sample mode — changes sync locally across tabs
-              </p>
-            )}
+            <h1 className="font-serif-display truncate text-[1.45rem] font-semibold leading-none text-white">
+              EOG Admin
+            </h1>
+            <p className="mt-1 truncate text-[11.5px] text-[#BEB6DA]">
+              {!isFirebaseConfigured
+                ? 'Sample mode — syncs locally across tabs'
+                : session.email || 'Operator'}
+            </p>
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
