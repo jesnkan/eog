@@ -13,7 +13,7 @@ const NAV_ITEMS: Array<{
   Icon: typeof ListMusic;
 }> = [
   { id: 'programme', label: 'Programme', Icon: ListMusic },
-  { id: 'give', label: 'Give', Icon: Gift },
+  { id: 'give', label: 'Support', Icon: Gift },
   { id: 'prayer', label: 'Prayer', Icon: HeartHandshake },
 ];
 

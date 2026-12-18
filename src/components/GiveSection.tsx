@@ -113,7 +113,7 @@ export function GiveSection() {
             id="give-heading"
             className="font-serif-display mt-3 text-[2.15rem] font-semibold leading-none text-white sm:text-[2.35rem]"
           >
-            Give
+            Support
           </h2>
 
           <p className="mx-auto mt-3 max-w-[34ch] text-[14px] leading-relaxed text-[#DDD6F0]">
@@ -134,7 +134,7 @@ export function GiveSection() {
               className="mx-auto h-8 w-8 text-[#FFD29A]"
             />
             <h3 className="font-serif-display mt-3 text-[1.75rem] font-semibold text-white">
-              Thank you for giving
+              Thank you for your support
             </h3>
             <p className="mx-auto mt-2 max-w-[34ch] text-[14px] leading-relaxed text-[#E3DEF5]">
               Your seed in support of Echoes of Gratitude has been received. God bless you richly.
@@ -151,7 +151,7 @@ export function GiveSection() {
               }}
               className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/20 px-5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD29A]"
             >
-              Give again
+              Support again
             </button>
           </div>
         ) : (
@@ -227,7 +227,7 @@ export function GiveSection() {
                 autoComplete="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Leave blank to give anonymously"
+                placeholder="Leave blank to remain anonymous"
                 className="mt-1.5 block min-h-[48px] w-full rounded-none border-b border-white/22 bg-transparent px-1 py-2.5 text-[15px] text-white placeholder:text-[#9F96C2] focus:border-[#FFD29A] focus:outline-none"
               />
             </div>
@@ -275,12 +275,12 @@ export function GiveSection() {
               <Heart aria-hidden="true" strokeWidth={1.75} className="h-4 w-4" />
               <span>
                 {!publicKey
-                  ? 'Online giving coming soon'
+                  ? 'Online support coming soon'
                   : opening
                     ? 'Opening Paystack...'
                     : isValidAmount
-                      ? `Give GH₵ ${parsedAmount.toLocaleString('en-GH')}`
-                      : 'Give now'}
+                      ? `Support with GH₵ ${parsedAmount.toLocaleString('en-GH')}`
+                      : 'Support now'}
               </span>
             </button>
           </form>
