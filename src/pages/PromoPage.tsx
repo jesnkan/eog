@@ -465,16 +465,23 @@ export default function PromoPage() {
             <PhoneFrame>
               <div className="relative h-full w-full overflow-hidden bg-[#05030F]">
                 {/* Public landing page inside phone */}
-                <div className="flex h-full flex-col justify-between px-6 pt-10 pb-6 text-center">
-                  <div>
-                    <div className="mx-auto w-[280px]">
+                <div className="flex h-full flex-col justify-between px-5 pt-7 pb-5 text-center">
+                  <div className="flex flex-col items-center">
+                    <div className="mx-auto w-[240px]">
                       <EchoesLogo />
                     </div>
-                    <p className="font-serif-display mt-5 text-[44px] italic leading-snug text-[#FFF8EF]">
+                    <p className="font-serif-display mt-3 text-[40px] italic leading-snug text-[#FFF8EF]">
                       “I Came to Say Thank You Lord”
                     </p>
-                    <div className="mx-auto mt-6 inline-flex rounded-full bg-gradient-to-r from-[#FFD29A] to-[#FF8C0A] px-7 py-3.5 text-[44px] font-bold text-[#05030F]">
-                      View Programme
+                    <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#FFD29A] to-[#FF8C0A] px-6 py-3 text-[34px] font-bold text-[#05030F]">
+                      <ListMusic strokeWidth={1.75} className="h-7 w-7" />
+                      <span>View Programme</span>
+                    </div>
+
+                    {/* Glowing Support & Offerings button under View Programme */}
+                    <div className="mt-3.5 inline-flex items-center gap-2 rounded-full border-2 border-[#FFD29A]/70 bg-gradient-to-r from-[#2A1670] via-[#381C8C] to-[#2A1670] px-6 py-2.5 text-[28px] font-semibold text-[#FFF1DA] shadow-[0_0_24px_rgba(255,140,10,0.38),0_0_14px_rgba(91,46,230,0.45)]">
+                      <Gift strokeWidth={1.75} className="h-6 w-6 text-[#FFD29A]" />
+                      <span>Support &amp; Offerings</span>
                     </div>
                   </div>
 
