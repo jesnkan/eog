@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { PublicPage } from './pages/PublicPage';
+import { SupportPage } from './pages/SupportPage';
 
 const AdminPage = lazy(() => import('./pages/AdminPage'));
 
@@ -17,6 +18,8 @@ export function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<PublicPage />} />
+        <Route path="/support" element={<SupportPage />} />
+        <Route path="/give" element={<Navigate to="/support" replace />} />
         <Route
           path="/admin"
           element={

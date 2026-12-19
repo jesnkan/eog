@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ChevronDown, ListMusic } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ChevronDown, Gift, ListMusic } from 'lucide-react';
 import { EchoesLogo } from './EchoesLogo';
 
 interface HeroSectionProps {
@@ -143,6 +144,21 @@ export function HeroSection({
               />
             </button>
           </div>
+        </div>
+
+        {/* Secondary Support / Offerings button leading to /support */}
+        <div
+          className={`mt-3.5 flex justify-center ${
+            ctaReady ? 'animate-eog-cta-enter' : 'opacity-0 motion-reduce:opacity-100'
+          }`}
+        >
+          <Link
+            to="/support"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#FFD29A]/40 bg-[#0B0630]/65 px-6 py-2.5 text-[14px] font-semibold tracking-[0.02em] text-[#FFE8C6] backdrop-blur-sm transition-colors hover:border-[#FFD29A]/70 hover:bg-[#2A1670]/70 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD29A]"
+          >
+            <Gift aria-hidden="true" strokeWidth={1.75} className="h-4 w-4 text-[#FFD29A]" />
+            <span>Support &amp; Offerings</span>
+          </Link>
         </div>
       </div>
     </header>

@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BottomNav, type PublicSectionId } from '../components/BottomNav';
 import { EchoLoader } from '../components/EchoLoader';
-import { GiveSection } from '../components/GiveSection';
 import { HeroSection } from '../components/HeroSection';
 import { PrayerSection } from '../components/PrayerSection';
 import {
@@ -175,7 +174,7 @@ export function PublicPage() {
   }, [clearEntranceTimers]);
 
   useEffect(() => {
-    const sectionIds: PublicSectionId[] = ['programme', 'give', 'prayer'];
+    const sectionIds: PublicSectionId[] = ['programme', 'prayer'];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -220,10 +219,7 @@ export function PublicPage() {
           entrancePhase={programmeEntrance}
         />
 
-        {/* 4. Give */}
-        <GiveSection />
-
-        {/* 5. Prayer request */}
+        {/* 4. Prayer request */}
         <PrayerSection />
       </main>
 

@@ -4,13 +4,17 @@ import { CheckCircle2, Gift, Heart, Smartphone } from 'lucide-react';
 const PRESET_AMOUNTS = [20, 50, 100, 200, 500];
 const FALLBACK_RECEIPT_EMAIL = 'giving@eog-xi.vercel.app';
 
+interface GiveSectionProps {
+  standalone?: boolean;
+}
+
 /**
- * Isolated Give section powered by Paystack InlineJS v2.
+ * Isolated Give/Support section powered by Paystack InlineJS v2.
  * Configured for Ghana (GHS) with Mobile Money & Card only (no USSD,
  * matching non-registered / Starter business accounts).
- * Lazy-loads @paystack/inline-js only when the guest taps Give.
+ * Lazy-loads @paystack/inline-js only when the guest taps Support.
  */
-export function GiveSection() {
+export function GiveSection({ standalone = false }: GiveSectionProps) {
   const publicKey = import.meta.env.VITE_PAYSTACK_PUBLIC_KEY?.trim() || '';
 
   const [amountInput, setAmountInput] = useState<string>('50');
@@ -99,9 +103,13 @@ export function GiveSection() {
     <section
       id="give"
       aria-labelledby="give-heading"
-      className="scroll-section px-6 py-10 sm:py-14"
+      className={`scroll-section px-6 ${standalone ? 'pt-4 pb-10' : 'py-10 sm:py-14'}`}
     >
-      <div className="mx-auto max-w-md border-t border-white/12 pt-10">
+      <div
+        className={`mx-auto max-w-md ${
+          standalone ? 'pt-2' : 'border-t border-white/12 pt-10'
+        }`}
+      >
         <div className="text-center">
           <Gift
             aria-hidden="true"
