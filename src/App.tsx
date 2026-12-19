@@ -4,6 +4,7 @@ import { PublicPage } from './pages/PublicPage';
 import { SupportPage } from './pages/SupportPage';
 
 const AdminPage = lazy(() => import('./pages/AdminPage'));
+const PromoPage = lazy(() => import('./pages/PromoPage'));
 
 function AdminRouteFallback() {
   return (
@@ -20,6 +21,14 @@ export function App() {
         <Route path="/" element={<PublicPage />} />
         <Route path="/support" element={<SupportPage />} />
         <Route path="/give" element={<Navigate to="/support" replace />} />
+        <Route
+          path="/promo"
+          element={
+            <Suspense fallback={<AdminRouteFallback />}>
+              <PromoPage />
+            </Suspense>
+          }
+        />
         <Route
           path="/admin"
           element={
