@@ -7,7 +7,7 @@ import {
 } from '../data/fallbackProgramme';
 import type { PublicEventState, PublicProgrammeItem } from '../types/event';
 
-const PROGRAMME_CACHE_KEY = 'eog_public_programme_v2';
+const PROGRAMME_CACHE_KEY = 'eog_public_programme_v3';
 const STATE_CACHE_KEY = 'eog_public_state_v2';
 const DEMO_STATE_KEY = 'eog_demo_public_state_v2';
 const FALLBACK_POLL_MS = 15_000;

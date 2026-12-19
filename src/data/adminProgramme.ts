@@ -42,7 +42,7 @@ export const FULL_ADMIN_PROGRAMME: AdminProgrammeItem[] = [
     id: 5,
     sortOrder: 5,
     title: 'Praise',
-    minister: 'Bismarck',
+    minister: 'Blessed Bismark',
     adminTime: '4:45–5:15',
     isHidden: false,
   },

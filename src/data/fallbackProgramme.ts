@@ -10,7 +10,7 @@ export const FALLBACK_PUBLIC_PROGRAMME: PublicProgrammeItem[] = [
   { id: 2, publicNumber: 2, title: 'Welcome', minister: 'MC: Mr Evans Asempah' },
   { id: 3, publicNumber: 3, title: 'Worship', minister: 'Justice Amoako Danso Jnr' },
   { id: 4, publicNumber: 4, title: 'A Testimony of Gratitude', minister: 'Mr Kwabena Ameyaw Badu' },
-  { id: 5, publicNumber: 5, title: 'Praise', minister: 'Bismarck' },
+  { id: 5, publicNumber: 5, title: 'Praise', minister: 'Blessed Bismark' },
   // Item #6 (A Word from the MC) is intentionally absent from all public bundles and data
   { id: 7, publicNumber: 6, title: 'Exhortation', minister: 'Mrs Francisca Ahwireng' },
   { id: 8, publicNumber: 7, title: 'Guest Ministration I', minister: null },
