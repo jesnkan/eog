@@ -479,9 +479,17 @@ export default function PromoPage() {
                     </div>
 
                     {/* Glowing Support & Offerings button under View Programme */}
-                    <div className="mt-3.5 inline-flex items-center gap-2 rounded-full border-2 border-[#FFD29A]/70 bg-gradient-to-r from-[#2A1670] via-[#381C8C] to-[#2A1670] px-6 py-2.5 text-[28px] font-semibold text-[#FFF1DA] shadow-[0_0_24px_rgba(255,140,10,0.38),0_0_14px_rgba(91,46,230,0.45)]">
+                    <div className="relative mt-3.5 inline-flex items-center gap-2 rounded-full border-2 border-[#FFD29A]/70 bg-gradient-to-r from-[#2A1670] via-[#381C8C] to-[#2A1670] px-6 py-2.5 text-[28px] font-semibold text-[#FFF1DA] shadow-[0_0_24px_rgba(255,140,10,0.38),0_0_14px_rgba(91,46,230,0.45)]">
                       <Gift strokeWidth={1.75} className="h-6 w-6 text-[#FFD29A]" />
                       <span>Support &amp; Offerings</span>
+
+                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                        <Fingertip
+                          visible={openT >= 1.0 && openT <= 1.85}
+                          pressProgress={tapSupportPressP}
+                          rippleProgress={tapSupportRippleP}
+                        />
+                      </div>
                     </div>
                   </div>
 
@@ -492,19 +500,11 @@ export default function PromoPage() {
                       <span className="mt-1 text-[20px] font-semibold">Programme</span>
                     </div>
 
-                    <div className="relative flex flex-col items-center rounded-xl bg-[#2A1670] py-2 text-[#FFD29A]">
+                    <div className="flex flex-col items-center py-2 text-[#CFC8E8]">
                       <Gift strokeWidth={1.75} className="h-9 w-9" />
                       <span className="mt-1 text-[20px] font-semibold">
                         {PROMO_CONFIG.open.bottomNavLabel}
                       </span>
-
-                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-                        <Fingertip
-                          visible={openT >= 1.0 && openT <= 1.85}
-                          pressProgress={tapSupportPressP}
-                          rippleProgress={tapSupportRippleP}
-                        />
-                      </div>
                     </div>
 
                     <div className="flex flex-col items-center py-2 text-[#CFC8E8]">
