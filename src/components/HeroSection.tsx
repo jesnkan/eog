@@ -148,17 +148,36 @@ export function HeroSection({
 
         {/* Secondary Support / Offerings button leading to /support */}
         <div
-          className={`mt-3.5 flex justify-center ${
+          className={`mt-4 flex justify-center ${
             ctaReady ? 'animate-eog-cta-enter' : 'opacity-0 motion-reduce:opacity-100'
           }`}
         >
-          <Link
-            to="/support"
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#FFD29A]/40 bg-[#0B0630]/65 px-6 py-2.5 text-[14px] font-semibold tracking-[0.02em] text-[#FFE8C6] backdrop-blur-sm transition-colors hover:border-[#FFD29A]/70 hover:bg-[#2A1670]/70 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD29A]"
-          >
-            <Gift aria-hidden="true" strokeWidth={1.75} className="h-4 w-4 text-[#FFD29A]" />
-            <span>Support &amp; Offerings</span>
-          </Link>
+          <div className="relative inline-flex items-center justify-center">
+            {ctaReady && (
+              <span
+                aria-hidden="true"
+                className="eog-echo-decorative animate-eog-support-glow pointer-events-none absolute -inset-1 rounded-full bg-gradient-to-r from-[#FF8C0A]/35 via-[#C9514F]/30 to-[#5B2EE6]/40 blur-md"
+              />
+            )}
+
+            <Link
+              to="/support"
+              className="relative inline-flex min-h-[48px] items-center justify-center gap-2 overflow-hidden rounded-full border border-[#FFD29A]/65 bg-gradient-to-r from-[#2A1670]/90 via-[#381C8C]/90 to-[#2A1670]/90 px-6 py-2.5 text-[14px] font-semibold tracking-[0.02em] text-[#FFF1DA] shadow-[0_0_26px_rgba(255,140,10,0.34),0_0_16px_rgba(91,46,230,0.4)] backdrop-blur-sm transition-transform duration-150 hover:border-[#FFD29A] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD29A]"
+            >
+              {ctaReady && (
+                <span
+                  aria-hidden="true"
+                  className="eog-echo-decorative animate-eog-support-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/2 opacity-0"
+                  style={{
+                    background:
+                      'linear-gradient(90deg, transparent 0%, rgba(255,210,154,0.38) 50%, transparent 100%)',
+                  }}
+                />
+              )}
+              <Gift aria-hidden="true" strokeWidth={1.75} className="relative z-10 h-4 w-4 text-[#FFD29A]" />
+              <span className="relative z-10">Support &amp; Offerings</span>
+            </Link>
+          </div>
         </div>
       </div>
     </header>
